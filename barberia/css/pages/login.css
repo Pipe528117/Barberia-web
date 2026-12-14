@@ -1,0 +1,649 @@
+:root {
+    /* 60% Color Dominante (Fondo Principal) */
+    --bg-main: #12100E;          /* Negro carbón cálido */
+    
+    /* 30% Color Secundario (Superficies y Tarjeta) */
+    --bg-card: #1F1A17;          /* Marrón cuero oscuro */
+    --bg-diagonal: #2B221B;      /* Tono tierra tostado */
+    
+    /* 10% Color de Acento (Botones, iconos y detalles) */
+    --accent: #D49A3A;           /* Dorado cálido / bronce */
+    --accent-hover: #B87D24;     /* Cobre profundo */
+    
+    /* Textos */
+    --text-main: #F5EFEA;        /* Blanco hueso */
+    --text-muted: #A89F96;       /* Gris arena */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: var(--bg-main);
+    padding: 20px;
+}
+
+/* TARJETA PRINCIPAL (ESCRITORIO) */
+.wrapper {
+    position: relative;
+    width: 920px;
+    max-width: 100%;
+    height: 560px;
+    background: var(--bg-card);
+    border: 2px solid var(--accent);
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 20px rgba(212, 154, 58, 0.18);
+    overflow: hidden;
+}
+
+.wrapper .form-box {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 3;
+}
+
+.wrapper .form-box.login {
+    left: 0;
+    padding: 0 55px 0 50px;
+    align-items: center;
+}
+
+.wrapper .form-box.login .animation {
+    transform: translateX(0);
+    opacity: 1;
+    filter: blur(0);
+    transition: .7s ease;
+    transition-delay: calc(.08s * var(--j));
+}
+
+.wrapper.active .form-box.login .animation {
+    transform: translateX(-120%);
+    opacity: 0;
+    filter: blur(10px);
+    transition-delay: calc(.08s * var(--i));
+}
+
+.wrapper .form-box.register {
+    right: 0;
+    padding: 0 50px 0 55px;
+    pointer-events: none;
+}
+
+.wrapper.active .form-box.register {
+    pointer-events: auto;
+}
+
+.wrapper .form-box.register .animation {
+    transform: translateX(120%);
+    opacity: 0;
+    filter: blur(10px);
+    transition: .7s ease;
+    transition-delay: calc(.08s * var(--j));
+}
+
+.wrapper.active .form-box.register .animation {
+    transform: translateX(0);
+    opacity: 1;
+    filter: blur(0);
+    transition-delay: calc(.08s * var(--i));
+}
+
+/* Ícono superior */
+.brand-badge {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: rgba(212, 154, 58, 0.14);
+    border: 1.5px solid var(--accent);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-shrink: 0;
+}
+
+.brand-badge i {
+    font-size: 26px;
+    color: var(--accent);
+}
+
+.form-box h2 {
+    font-size: 33px;
+    color: var(--text-main);
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.form-box .subtitle {
+    font-size: 14.5px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 6px;
+    margin-bottom: 24px;
+    line-height: 1.4;
+}
+
+/* Botón Oficial Estilo Google */
+.btn-google {
+    width: 100%;
+    height: 54px;
+    background: #F5EFEA;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    cursor: pointer;
+    font-size: 16.5px;
+    font-weight: 600;
+    color: #1F1A17;
+    transition: .3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
+}
+
+.btn-google:hover {
+    background: #FFFFFF;
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(212, 154, 58, 0.28);
+}
+
+/* Separador sutil */
+.divider {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 26px 0 10px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid rgba(168, 159, 150, 0.25);
+}
+
+.divider span {
+    padding: 0 12px;
+}
+
+/* Inputs del Panel Barbero */
+.form-box form {
+    width: 100%;
+}
+
+.form-box .input-box {
+    position: relative;
+    width: 100%;
+    height: 52px;
+    margin: 22px 0 16px;
+}
+
+.input-box input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    border-bottom: 2px solid var(--text-muted);
+    font-size: 16px;
+    color: var(--text-main);
+    padding-right: 32px;
+    transition: .4s;
+}
+
+.input-box input:focus,
+.input-box input:valid {
+    border-bottom-color: var(--accent);
+}
+
+.input-box label {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: var(--text-muted);
+    pointer-events: none;
+    transition: .4s;
+}
+
+.input-box input:focus ~ label,
+.input-box input:valid ~ label {
+    top: -6px;
+    font-size: 13px;
+    color: var(--accent);
+}
+
+.input-box i {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: var(--text-muted);
+    transition: .4s;
+}
+
+.input-box input:focus ~ i,
+.input-box input:valid ~ i {
+    color: var(--accent);
+}
+
+/* Enlace Olvidaste Contraseña */
+.forgot-pass {
+    text-align: right;
+    margin: -2px 0 20px;
+}
+
+.forgot-pass a {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: .3s;
+}
+
+.forgot-pass a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+/* Botón Principal */
+.btn {
+    width: 100%;
+    height: 52px;
+    background: var(--accent);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16.5px;
+    color: #12100E;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: .3s ease;
+}
+
+.btn:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 6px 18px rgba(212, 154, 58, 0.38);
+    transform: translateY(-1px);
+}
+
+.form-box .logreg-link {
+    font-size: 14px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 20px;
+}
+
+.logreg-link p a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.logreg-link p a:hover {
+    text-decoration: underline;
+}
+
+/* Textos Laterales (Solo Escritorio) */
+.wrapper .info-text {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 2;
+}
+
+.wrapper .info-text.login {
+    right: 0;
+    text-align: right;
+    padding: 0 45px 40px 130px;
+}
+
+.wrapper .info-text.login .animation {
+    transform: translateX(0);
+    opacity: 1;
+    filter: blur(0);
+    transition: .7s ease;
+    transition-delay: calc(.08s * var(--j));
+}
+
+.wrapper.active .info-text.login .animation {
+    transform: translateX(120%);
+    opacity: 0;
+    filter: blur(10px);
+    transition-delay: calc(.08s * var(--i));
+}
+
+.wrapper .info-text.register {
+    left: 0;
+    text-align: left;
+    padding: 0 130px 40px 45px;
+    pointer-events: none;
+}
+
+.wrapper .info-text.register .animation {
+    transform: translateX(-120%);
+    opacity: 0;
+    filter: blur(10px);
+    transition: .7s ease;
+    transition-delay: calc(.08s * var(--j));
+}
+
+.wrapper.active .info-text.register .animation {
+    transform: translateX(0);
+    opacity: 1;
+    filter: blur(0);
+    transition-delay: calc(.08s * var(--i));
+}
+
+.info-text h2 {
+    font-size: 35px;
+    color: var(--text-main);
+    line-height: 1.25;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.info-text p {
+    font-size: 15.5px;
+    color: var(--text-muted);
+    line-height: 1.65;
+}
+
+/* Paneles Diagonales (Solo Escritorio) */
+.wrapper .bg-animate {
+    position: absolute;
+    top: -4px;
+    right: 0;
+    width: 1020px;
+    height: 700px;
+    background: linear-gradient(135deg, var(--bg-card) 30%, var(--bg-diagonal) 85%, rgba(212, 154, 58, 0.25) 100%);
+    border-bottom: 2px solid var(--accent);
+    transform: rotate(10deg) skewY(40deg);
+    transform-origin: bottom right;
+    transition: 1.3s ease;
+    transition-delay: 1.2s;
+    z-index: 1;
+}
+
+.wrapper.active .bg-animate {
+    transform: rotate(0) skewY(0);
+    transition-delay: .4s;
+}
+
+.wrapper .bg-animate2 {
+    position: absolute;
+    top: 100%;
+    left: 300px;
+    width: 1020px;
+    height: 820px;
+    background: var(--bg-card);
+    border-top: 2px solid var(--accent);
+    transform: rotate(0) skewY(0);
+    transform-origin: bottom left;
+    transition: 1.3s ease;
+    transition-delay: .4s;
+    z-index: 1;
+}
+
+.wrapper.active .bg-animate2 {
+    transform: rotate(-11deg) skewY(-41deg);
+    transition-delay: 1s;
+}
+
+/* MODAL DE RECUPERAR CONTRASEÑA */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 8, 7, 0.85);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: .35s ease;
+    z-index: 100;
+    padding: 16px;
+}
+
+.modal-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-box {
+    position: relative;
+    width: 440px;
+    max-width: 100%;
+    background: var(--bg-card);
+    border: 1.5px solid var(--accent);
+    border-radius: 16px;
+    padding: 36px 34px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+    transform: scale(0.9);
+    transition: .35s ease;
+}
+
+.modal-overlay.show .modal-box {
+    transform: scale(1);
+}
+
+.close-modal {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 28px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.close-modal:hover {
+    color: var(--accent);
+}
+
+.modal-badge {
+    margin: 0 auto 14px;
+}
+
+.modal-box h3 {
+    color: var(--text-main);
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.modal-desc {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.modal-box .input-box {
+    position: relative;
+    width: 100%;
+    height: 52px;
+    text-align: left;
+    margin: 22px 0 24px;
+}
+
+.reset-feedback {
+    margin-top: 16px;
+    font-size: 13.5px;
+    color: var(--accent);
+    min-height: 20px;
+}
+
+/* =========================================================
+   ADAPTACIÓN RESPONSIVA COMPACTA PARA CELULARES
+   ========================================================= */
+@media (max-width: 820px) {
+    body {
+        padding: 16px;
+    }
+
+    .wrapper {
+        width: 100%;
+        max-width: 360px;
+        height: 420px;
+        background: linear-gradient(165deg, var(--bg-card) 60%, var(--bg-diagonal) 100%);
+        border-radius: 14px;
+    }
+
+    /* Ocultamos paneles diagonales y textos laterales en móvil */
+    .wrapper .info-text,
+    .wrapper .bg-animate,
+    .wrapper .bg-animate2 {
+        display: none;
+    }
+
+    /* Cada formulario ocupa el 100% de la tarjeta compacta */
+    .wrapper .form-box,
+    .wrapper .form-box.login,
+    .wrapper .form-box.register {
+        width: 100%;
+        left: 0;
+        right: 0;
+        padding: 24px 22px;
+        align-items: center;
+    }
+
+    /* Tamaños proporcionales para móvil */
+    .brand-badge {
+        width: 46px;
+        height: 46px;
+        margin-bottom: 10px;
+    }
+
+    .brand-badge i {
+        font-size: 20px;
+    }
+
+    .form-box h2 {
+        font-size: 23px;
+    }
+
+    .form-box .subtitle {
+        font-size: 12.5px;
+        margin-top: 4px;
+        margin-bottom: 16px;
+    }
+
+    .btn-google {
+        height: 44px;
+        font-size: 14px;
+        gap: 10px;
+        border-radius: 8px;
+    }
+
+    .btn-google svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .divider {
+        margin: 18px 0 6px;
+        font-size: 11.5px;
+    }
+
+    .form-box .input-box {
+        height: 44px;
+        margin: 14px 0 10px;
+    }
+
+    .input-box input,
+    .input-box label {
+        font-size: 14px;
+    }
+
+    .input-box input:focus ~ label,
+    .input-box input:valid ~ label {
+        font-size: 11.5px;
+    }
+
+    .input-box i {
+        font-size: 17px;
+    }
+
+    .forgot-pass {
+        margin: 0 0 14px;
+    }
+
+    .forgot-pass a {
+        font-size: 12px;
+    }
+
+    .btn {
+        height: 44px;
+        font-size: 14.5px;
+        border-radius: 8px;
+    }
+
+    .form-box .logreg-link {
+        font-size: 12px;
+        margin-top: 14px;
+    }
+
+    /* Transición móvil rápida */
+    .wrapper .form-box.login .animation,
+    .wrapper .form-box.register .animation {
+        transition: .4s ease;
+        transition-delay: 0s;
+    }
+
+    .wrapper.active .form-box.login .animation,
+    .wrapper.active .form-box.register .animation {
+        transition-delay: .1s;
+    }
+
+    .wrapper.active .form-box.login {
+        pointer-events: none;
+    }
+
+    /* Modal compacto en móvil */
+    .modal-box {
+        width: 92%;
+        max-width: 340px;
+        padding: 24px 20px;
+        border-radius: 14px;
+    }
+
+    .modal-box h3 {
+        font-size: 19px;
+    }
+
+    .modal-desc {
+        font-size: 12.5px;
+    }
+
+    .modal-box .input-box {
+        height: 44px;
+        margin: 16px 0 18px;
+    }
+}

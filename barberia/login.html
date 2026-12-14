@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbería | Portal de Reservas & Acceso</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/pages/login.css">
+</head>
+
+<body>
+
+    <div class="wrapper">
+        <span class="bg-animate"></span>
+        <span class="bg-animate2"></span>
+
+        <!-- APARTADO 1: ACCESO CLIENTES (SOLO GOOGLE) -->
+        <div class="form-box login">
+            <div class="brand-badge animation" style="--i:0; --j:20;">
+                <i class='bx bx-cut'></i>
+            </div>
+            <h2 class="animation" style="--i:1; --j:21;">Portal de Reservas</h2>
+            <p class="subtitle animation" style="--i:2; --j:22;">Accede con tu cuenta para agendar y gestionar tus próximas citas</p>
+
+            <!-- Botón Google Auth -->
+            <button type="button" id="btn-google-login" class="btn-google animation" style="--i:3; --j:23;">
+                <svg class="google-icon" viewBox="0 0 24 24" width="22" height="22">
+                    <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+                    <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.7-.2-2.5H12v4.8h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.8z"/>
+                    <path fill="#FBBC05" d="M5.3 14.8c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3L1.6 7.4C.6 9.4 0 11.6 0 14s.6 4.6 1.6 6.6l3.7-2.8z"/>
+                    <path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 20.4 7.4 23 12 23z"/>
+                </svg>
+                <span>Continuar con Google</span>
+            </button>
+
+            <div class="divider animation" style="--i:4; --j:24;">
+                <span>Autenticación instantánea</span>
+            </div>
+
+            <div class="logreg-link animation" style="--i:5; --j:25;">
+                <p>¿Eres miembro del equipo? <a href="#" class="register-link">Acceso Corporativo</a></p>
+            </div>
+        </div>
+
+        <div class="info-text login">
+            <h2 class="animation" style="--i:0; --j:20;">Precisión y Estilo</h2>
+            <p class="animation" style="--i:1; --j:21;">Reserva tu lugar con nuestros especialistas en segundos. Sin filas, sin esperas y con atención personalizada.</p>
+        </div>
+
+        <!-- APARTADO 2: LOGIN BARBERO / ADMIN -->
+        <div class="form-box register">
+            <h2 class="animation" style="--i:17; --j:0;">Iniciar Sesión</h2>
+            <p class="subtitle animation" style="--i:18; --j:1;">Ingresa tus credenciales de especialista</p>
+
+            <form id="barber-login-form" action="#">
+                <div class="input-box animation" style="--i:19; --j:2;">
+                    <input type="email" id="barber-email" required>
+                    <label>Correo corporativo</label>
+                    <i class='bx bxs-envelope'></i>
+                </div>
+                <div class="input-box animation" style="--i:20; --j:3;">
+                    <input type="password" id="barber-pass" required>
+                    <label>Contraseña</label>
+                    <i class='bx bxs-lock-alt'></i>
+                </div>
+
+                <!-- Link para recuperar / cambiar contraseña -->
+                <div class="forgot-pass animation" style="--i:21; --j:4;">
+                    <a href="#" id="open-reset-modal">¿Olvidaste tu contraseña?</a>
+                </div>
+
+                <button type="submit" class="btn animation" style="--i:22; --j:5;">Acceder al Sistema</button>
+                
+                <div class="logreg-link animation" style="--i:23; --j:6;">
+                    <p>¿Buscas agendar una cita? <a href="#" class="login-link">Ir al Portal Cliente</a></p>
+                </div>
+            </form>
+        </div>
+
+        <div class="info-text register">
+            <h2 class="animation" style="--i:17; --j:0;">Gestión Operativa</h2>
+            <p class="animation" style="--i:18; --j:1;">Plataforma administrativa para el control de agenda diaria, asignación de turnos y seguimiento de clientes.</p>
+        </div>
+    </div>
+
+    <!-- MODAL INTEGRADO PARA CAMBIAR / RECUPERAR CONTRASEÑA -->
+    <div class="modal-overlay" id="reset-modal">
+        <div class="modal-box">
+            <button type="button" class="close-modal" id="close-reset-modal">
+                <i class='bx bx-x'></i>
+            </button>
+            <div class="brand-badge modal-badge">
+                <i class='bx bx-key'></i>
+            </div>
+            <h3>Recuperar Contraseña</h3>
+            <p class="modal-desc">Ingresa tu correo corporativo y te enviaremos un enlace o código para restablecer tu clave.</p>
+            
+            <form id="reset-pass-form">
+                <div class="input-box">
+                    <input type="email" id="reset-email" required>
+                    <label>Correo registrado</label>
+                    <i class='bx bxs-envelope'></i>
+                </div>
+                <button type="submit" class="btn">Enviar Código de Cambio</button>
+            </form>
+            <p class="reset-feedback" id="reset-feedback"></p>
+        </div>
+    </div>
+
+    <script src="./js/pages/login.js"></script>
+</body>
+</html>
