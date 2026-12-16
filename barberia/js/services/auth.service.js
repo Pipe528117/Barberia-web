@@ -16,6 +16,7 @@ export const recuperarContrasena = async email =>
 
 export const obtenerUsuario = async () => (await sb.auth.getSession()).data.session?.user ?? null;
 
+// Devuelve { user, rol: 'admin' | 'barbero' | 'cliente', barbero?, cliente? } o null si no hay sesión
 export async function obtenerPerfil() {
   const user = await obtenerUsuario();
   if (!user) return null;
@@ -25,5 +26,4 @@ export async function obtenerPerfil() {
   return { user, rol: 'cliente', cliente };
 }
 
-export const rutaSegunRol = rol => RUTAS[rol === 'admin' ? 'admin' : rol === 'barbero' ? 'barbero' : 'cliente'];
 export const rutaSegunRol = rol => RUTAS[rol === 'admin' ? 'admin' : rol === 'barbero' ? 'barbero' : 'cliente'];
