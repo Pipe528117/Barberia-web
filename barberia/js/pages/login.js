@@ -1,68 +1,67 @@
-const wrapper = document.querySelector('.wrapper');
-const registerLink = document.querySelector('.register-link');
-const loginLink = document.querySelector('.login-link');
+import { $ } from '/js/utils/dom.js';
+import { entrarConGoogle, entrarConCorreo, obtenerPerfil, rutaSegunRol, recuperarContrasena, cerrarSesion } from '/js/services/auth.service.js';
 
-// Animación entre Vista Cliente y Vista Barbero/Admin
-registerLink.addEventListener('click', (e) => {
-    e.preventDefault();
-    wrapper.classList.add('active');
+const wrapper = $('.wrapper');
+
+$('.register-link').addEventListener('click', e => { e.preventDefault(); wrapper.classList.add('active'); });
+$('.login-link').addEventListener('click', e => { e.preventDefault(); wrapper.classList.remove('active'); });
+
+const mostrarError = (selector, texto) => { $(selector).textContent = texto; };
+
+(async () => {
+  try {
+    const perfil = await obtenerPerfil();
+    if (perfil) location.replace(rutaSegunRol(perfil.rol));
+  } catch { /* sin sesión o sin conexión: se queda en el login */ }
+})();
+
+
+$('#btn-google-login').addEventListener('click', async e => {
+  const boton = e.currentTarget;
+  boton.disabled = true;
+  mostrarError('#google-error', '');
+  const { error } = await entrarConGoogle();
+  if (error) {
+    mostrarError('#google-error', 'No se pudo iniciar con Google. Intenta de nuevo.');
+    boton.disabled = false;
+  }
 });
 
-loginLink.addEventListener('click', (e) => {
-    e.preventDefault();
-    wrapper.classList.remove('active');
+
+$('#barber-login-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const boton = e.target.querySelector('button[type=submit]');
+  boton.disabled = true;
+  mostrarError('#barber-error', '');
+  try {
+    await entrarConCorreo($('#barber-email').value.trim(), $('#barber-pass').value);
+    const perfil = await obtenerPerfil();
+    if (!perfil || perfil.rol === 'cliente') { await cerrarSesion(); throw new Error('sin_acceso'); }
+    location.replace(rutaSegunRol(perfil.rol));
+  } catch (err) {
+    mostrarError('#barber-error', err.message === 'sin_acceso'
+      ? 'Esta cuenta no tiene acceso de equipo.'
+      : 'Correo o contraseña incorrectos.');
+    $('#barber-pass').value = '';
+    boton.disabled = false;
+  }
 });
 
-// 1. Inicio de Sesión con Google (Cliente)
-const btnGoogle = document.getElementById('btn-google-login');
-btnGoogle.addEventListener('click', () => {
-    console.log('Iniciando sesión con Google...');
-    // Conectar aquí Google Auth / Firebase y luego redirigir:
-    // window.location.href = 'cliente-dashboard.html';
-});
+const modal = $('#reset-modal');
+const abrir = () => { $('#reset-feedback').textContent = ''; modal.classList.add('show'); $('#reset-email').focus(); };
+const cerrar = () => modal.classList.remove('show');
 
-// 2. Inicio de Sesión Barbero / Admin
-const barberForm = document.getElementById('barber-login-form');
-barberForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const correo = document.getElementById('barber-email').value;
-    const password = document.getElementById('barber-pass').value;
+$('#open-reset-modal').addEventListener('click', e => { e.preventDefault(); abrir(); });
+$('#close-reset-modal').addEventListener('click', cerrar);
+modal.addEventListener('click', e => { if (e.target === modal) cerrar(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
 
-    console.log('Validando barbero:', correo);
-    // Enviar correo y password a tu backend y luego redirigir:
-    // window.location.href = 'admin-citas.html';
-});
-
-// 3. Control del Modal para Cambiar Contraseña
-const resetModal = document.getElementById('reset-modal');
-const openResetBtn = document.getElementById('open-reset-modal');
-const closeResetBtn = document.getElementById('close-reset-modal');
-const resetForm = document.getElementById('reset-pass-form');
-const resetFeedback = document.getElementById('reset-feedback');
-
-openResetBtn.addEventListener('click', (e) => {
-    e.preventDefault();
-    resetFeedback.textContent = '';
-    resetModal.classList.add('show');
-});
-
-closeResetBtn.addEventListener('click', () => {
-    resetModal.classList.remove('show');
-});
-
-// Cerrar modal si hace clic fuera de la caja
-resetModal.addEventListener('click', (e) => {
-    if (e.target === resetModal) {
-        resetModal.classList.remove('show');
-    }
-});
-
-// Envío del correo para recuperar contraseña
-resetForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const emailRecuperacion = document.getElementById('reset-email').value;
-
-    // Aquí conectas tu endpoint para enviar el correo/código de cambio de clave
-    resetFeedback.textContent = `¡Listo! Enviamos las instrucciones a ${emailRecuperacion}`;
-    resetForm.reset();
+$('#reset-pass-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const boton = e.target.querySelector('button[type=submit]');
+  boton.disabled = true;
+  try { await recuperarContrasena($('#reset-email').value.trim()); } catch { /* no revelamos si el correo existe */ }
+  $('#reset-feedback').textContent = 'Si el correo está registrado, te enviamos las instrucciones.';
+  e.target.reset();
+  boton.disabled = false;
 });

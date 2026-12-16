@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Barbería | Portal de Reservas & Acceso</title>
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/pages/login.css">
 </head>
@@ -33,6 +33,7 @@
                 </svg>
                 <span>Continuar con Google</span>
             </button>
+            <p class="form-error" id="google-error" role="alert"></p>
 
             <div class="divider animation" style="--i:4; --j:24;">
                 <span>Autenticación instantánea</span>
@@ -55,12 +56,12 @@
 
             <form id="barber-login-form" action="#">
                 <div class="input-box animation" style="--i:19; --j:2;">
-                    <input type="email" id="barber-email" required>
+                    <input type="email" id="barber-email" autocomplete="username" required>
                     <label>Correo corporativo</label>
                     <i class='bx bxs-envelope'></i>
                 </div>
                 <div class="input-box animation" style="--i:20; --j:3;">
-                    <input type="password" id="barber-pass" required>
+                    <input type="password" id="barber-pass" autocomplete="current-password" required>
                     <label>Contraseña</label>
                     <i class='bx bxs-lock-alt'></i>
                 </div>
@@ -70,8 +71,9 @@
                     <a href="#" id="open-reset-modal">¿Olvidaste tu contraseña?</a>
                 </div>
 
+                <p class="form-error" id="barber-error" role="alert"></p>
                 <button type="submit" class="btn animation" style="--i:22; --j:5;">Acceder al Sistema</button>
-                
+
                 <div class="logreg-link animation" style="--i:23; --j:6;">
                     <p>¿Buscas agendar una cita? <a href="#" class="login-link">Ir al Portal Cliente</a></p>
                 </div>
@@ -95,7 +97,7 @@
             </div>
             <h3>Recuperar Contraseña</h3>
             <p class="modal-desc">Ingresa tu correo corporativo y te enviaremos un enlace o código para restablecer tu clave.</p>
-            
+
             <form id="reset-pass-form">
                 <div class="input-box">
                     <input type="email" id="reset-email" required>
@@ -108,6 +110,6 @@
         </div>
     </div>
 
-    <script src="./js/pages/login.js"></script>
+    <script type="module" src="./js/pages/login.js"></script>
 </body>
 </html>

@@ -1,0 +1,16 @@
+:root{
+  --tinta:#15233b;
+  --papel:#f5f6f8;
+  --blanco:#fff;
+  --rojo:#c4332b;
+  --azul:#2f5d9e;
+  --gris:#5f6b7e;
+  --linea:#d9dde5;
+  --ok:#1f7a4d;
+
+  --fuente-titulo:'Barlow Condensed',sans-serif;
+  --fuente-texto:Barlow,system-ui,sans-serif;
+
+  --radio:6px;
+  --max-ancho:760px;
+}

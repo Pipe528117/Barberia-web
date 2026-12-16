@@ -1,15 +1,15 @@
 :root {
     /* 60% Color Dominante (Fondo Principal) */
     --bg-main: #12100E;          /* Negro carbón cálido */
-    
+
     /* 30% Color Secundario (Superficies y Tarjeta) */
     --bg-card: #1F1A17;          /* Marrón cuero oscuro */
     --bg-diagonal: #2B221B;      /* Tono tierra tostado */
-    
+
     /* 10% Color de Acento (Botones, iconos y detalles) */
     --accent: #D49A3A;           /* Dorado cálido / bronce */
     --accent-hover: #B87D24;     /* Cobre profundo */
-    
+
     /* Textos */
     --text-main: #F5EFEA;        /* Blanco hueso */
     --text-muted: #A89F96;       /* Gris arena */
@@ -498,6 +498,21 @@ body {
     font-size: 13.5px;
     color: var(--accent);
     min-height: 20px;
+}
+
+/* MENSAJES DE ERROR Y BOTONES BLOQUEADOS */
+.form-error {
+    color: #ff8a7a;
+    font-size: 13px;
+    text-align: center;
+    min-height: 18px;
+    margin-top: 10px;
+}
+
+.btn:disabled,
+.btn-google:disabled {
+    opacity: .6;
+    cursor: not-allowed;
 }
 
 /* =========================================================

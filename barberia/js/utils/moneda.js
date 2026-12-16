@@ -1,0 +1,1 @@
+export const pesos = n => '$' + Number(n).toLocaleString('es-CO');
