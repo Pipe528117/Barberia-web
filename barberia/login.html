@@ -5,17 +5,70 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Barbería | Portal de Reservas & Acceso</title>
     <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/pages/login.css">
 </head>
 
 <body>
 
+    <!-- =========================================================
+         HEADER / MENÚ SUPERIOR
+    ========================================================= -->
+    <header class="main-header">
+        <div class="header-container">
+            <!-- Logo -->
+            <a href="/index.html" class="header-logo">
+                <div class="logo-circle">
+                    <i class='bx bx-user'></i>
+                    <span class="logo-scissors"><i class='bx bx-cut'></i></span>
+                </div>
+                <div class="logo-divider"></div>
+                <div class="logo-text">
+                    <span class="logo-title">BARBERÍA</span>
+                    <span class="logo-subtitle">- ESTILO Y ACTITUD -</span>
+                </div>
+            </a>
+
+            <!-- Menú de navegación central -->
+            <nav class="header-nav">
+                <a href="/index.html" class="nav-link active">
+                    <i class='bx bx-home-alt'></i>
+                    <span>Inicio</span>
+                </a>
+                <a href="/index.html#servicios" class="nav-link">
+                    <i class='bx bx-cut'></i>
+                    <span>Servicios</span>
+                </a>
+                <a href="/index.html#nosotros" class="nav-link">
+                    <i class='bx bx-group'></i>
+                    <span>Quiénes Somos</span>
+                </a>
+                <a href="/index.html#resenas" class="nav-link">
+                    <i class='bx bx-star'></i>
+                    <span>Reseñas</span>
+                </a>
+                <a href="/index.html#contacto" class="nav-link">
+                    <i class='bx bx-envelope'></i>
+                    <span>Contacto</span>
+                </a>
+            </nav>
+
+            <!-- Botón derecho: Iniciar Sesión -->
+            <a href="/barberia/login.html" class="header-btn-login">
+                <i class='bx bx-log-in'></i>
+                <span>Iniciar Sesión</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         TARJETA DUAL DE LOGIN
+    ========================================================= -->
     <div class="wrapper">
         <span class="bg-animate"></span>
         <span class="bg-animate2"></span>
 
-
+        <!-- Portal de Clientes (Google OAuth) -->
         <div class="form-box login">
             <img src="/assets/img/logo.png" alt="BarberLab Barbería" class="login-logo animation" style="--i:0; --j:20;">
             
@@ -48,7 +101,7 @@
             <p class="animation" style="--i:1; --j:21;">Reserva tu lugar con nuestros especialistas en segundos. Sin filas, sin esperas y con atención personalizada.</p>
         </div>
 
-
+        <!-- Portal Corporativo (Barberos / Admin) -->
         <div class="form-box register">
             <h2 class="animation" style="--i:17; --j:0;">Iniciar Sesión</h2>
             <p class="subtitle animation" style="--i:18; --j:1;">Ingresa tus credenciales de especialista</p>
@@ -86,10 +139,11 @@
         </div>
     </div>
 
-
+    <!-- =========================================================
+         MODAL DE RECUPERAR CONTRASEÑA
+    ========================================================= -->
     <div class="modal-overlay" id="reset-modal">
         <div class="modal-box">
-            <!-- Botón de cierre del modal -->
             <button type="button" class="close-modal" id="close-reset-modal">
                 <i class='bx bx-x'></i>
             </button>
@@ -101,7 +155,6 @@
             <h3>Recuperar Contraseña</h3>
             <p class="modal-desc">Ingresa tu correo corporativo y te enviaremos un enlace o código para restablecer tu clave.</p>
 
-
             <form id="reset-pass-form">
                 <div class="input-box">
                     <input type="email" id="reset-email" required>
@@ -111,41 +164,10 @@
                 <button type="submit" class="btn">Enviar Código de Cambio</button>
             </form>
 
-
             <p class="reset-feedback" id="reset-feedback"></p>
         </div>
     </div>
 
-
     <script type="module" src="/js/pages/login.js"></script>
 </body>
 </html>
-
-<!--
-================================================================================
-DESCRIPCIÓN GENERAL DEL DOCUMENTO (Portal de Reservas & Acceso - Barbería)
-================================================================================
-¿DE QUÉ TRATA?
-Es la interfaz principal de autenticación (Login) para la plataforma web de una 
-barbería ("BarberLab"). Está diseñada con un sistema dual animado que separa 
-el acceso de los clientes externos del acceso administrativo del personal.
-
-¿QUÉ SE REALIZA EN ESTE CÓDIGO?
-1. Carga de Recursos: Importa la tipografía 'Poppins', los iconos de 'Boxicons' 
-   y la hoja de estilos local (/css/pages/login.css) que controla las variables 
-   de animación (--i, --j).
-2. Portal de Clientes (.login): Permite a los usuarios iniciar sesión de forma 
-   rápida mediante un botón de Google OAuth para agendar o gestionar sus citas.
-3. Portal Corporativo (.register): Despliega un formulario tradicional (correo 
-   y contraseña) dirigido a los barberos/especialistas para administrar la 
-   agenda diaria y los turnos.
-4. Intercambio Dinámico: Incluye enlaces (.register-link y .login-link) que 
-   permiten alternar visualmente entre ambas vistas dentro del mismo contenedor.
-5. Recuperación de Contraseña (#reset-modal): Implementa una ventana modal 
-   emergente para que los especialistas soliciten un código o enlace de 
-   restablecimiento si olvidan su clave.
-6. Conexión Lógica: Vincula el módulo JavaScript (/js/pages/login.js) encargado 
-   de manejar las validaciones, el envío de formularios, los mensajes de error 
-   y las animaciones de transición.
-================================================================================
--->

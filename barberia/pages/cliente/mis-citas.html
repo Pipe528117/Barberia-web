@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barbería — Mis Citas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #EFECE8;
+      --bg-header: #F4F1ED;
+      --bg-card: #FAF8F5;
+      --bg-subtle: #EAE5DF;
+      --purple: #61269E;
+      --purple-hover: #4E1D82;
+      --purple-light: #F2EBF9;
+      --purple-border: rgba(97, 38, 158, 0.25);
+      --text-dark: #1C1A1E;
+      --text-muted: #6C6670;
+      --border-soft: #E2DDD6;
+      --green-bg: #E2F4E9;
+      --green-text: #1A7F4B;
+      --blue-bg: #E5F0FF;
+      --blue-text: #1D5DC7;
+      --shadow-sm: 0 6px 18px rgba(28, 26, 30, 0.05);
+      --shadow-md: 0 14px 32px rgba(28, 26, 30, 0.08);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* ================= HEADER EXACTO ================= */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 5%;
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border-soft);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text-dark);
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--text-dark);
+      background: #FFFFFF;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-scissors-badge {
+      position: absolute;
+      bottom: -4px;
+      right: -6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--bg-header);
+      display: grid;
+      place-items: center;
+      color: var(--text-dark);
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 36px;
+      background: #C9C2B9;
+    }
+
+    .brand-text h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+      color: var(--text-dark);
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #4A454E;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #3E3A42;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .nav-links a:hover {
+      background: #E8E3DC;
+      color: var(--text-dark);
+    }
+
+    .nav-links a.active {
+      background: var(--purple);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(97, 38, 158, 0.25);
+    }
+
+    .btn-login {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 24px;
+      border-radius: var(--radius-pill);
+      background: var(--purple);
+      color: #FFFFFF;
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(97, 38, 158, 0.26);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-login:hover {
+      background: var(--purple-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ================= HERO DE MIS CITAS ================= */
+    .hero-banner {
+      position: relative;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 46px 5% 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .hero-bg-img {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 58%;
+      height: 100%;
+      background-image: linear-gradient(110deg, #EFECE8 0%, #EFECE8 24%, rgba(239, 236, 232, 0.25) 50%, rgba(28, 26, 30, 0.15) 100%),
+                        url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1200&q=85');
+      background-size: cover;
+      background-position: center;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .accent-line {
+      width: 48px;
+      height: 4px;
+      border-radius: 4px;
+      background: var(--purple);
+      margin-bottom: 14px;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.4rem, 4vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-content h1 span {
+      color: var(--purple);
+    }
+
+    .hero-content p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* ================= LAYOUT PRINCIPAL ================= */
+    .main-container {
+      position: relative;
+      z-index: 3;
+      max-width: 1400px;
+      margin: -34px auto 60px;
+      padding: 0 5%;
+      display: grid;
+      grid-template-columns: 1.85fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Header de la tarjeta izquierda */
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .panel-title-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--purple-light);
+      color: var(--purple);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .panel-title-group h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .panel-title-group p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Filtros */
+    .filter-group {
+      display: inline-flex;
+      background: var(--bg-main);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .filter-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-dark);
+    }
+
+    .filter-btn.active {
+      background: var(--purple);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(97, 38, 158, 0.24);
+    }
+
+    /* Lista de Citas */
+    .appointments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .appointment-card {
+      display: grid;
+      grid-template-columns: 108px 1.2fr 1fr auto auto;
+      align-items: center;
+      gap: 18px;
+      padding: 16px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .appointment-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--purple-border);
+    }
+
+    .cut-thumb {
+      width: 108px;
+      height: 80px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    .appt-details {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-left: 14px;
+      border-left: 2px solid var(--purple-border);
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--text-dark);
+    }
+
+    .detail-row svg {
+      width: 15px;
+      height: 15px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .detail-row.strong {
+      font-weight: 700;
+    }
+
+    .barber-col {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-left: 14px;
+      border-left: 1px solid var(--border-soft);
+    }
+
+    .barber-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--border-soft);
+    }
+
+    .barber-col small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .barber-col strong {
+      font-size: 0.9rem;
+      color: var(--text-dark);
+    }
+
+    /* Badges de Estado */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .status-confirmada {
+      background: var(--green-bg);
+      color: var(--green-text);
+    }
+    .status-confirmada .status-dot { background: var(--green-text); }
+
+    .status-pendiente {
+      background: var(--purple-light);
+      color: var(--purple);
+    }
+    .status-pendiente .status-dot { background: var(--purple); }
+
+    .status-reprogramada {
+      background: var(--blue-bg);
+      color: var(--blue-text);
+    }
+    .status-reprogramada .status-dot { background: var(--blue-text); }
+
+    /* Botón Cancelar */
+    .btn-cancel {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--purple-border);
+      background: #FFFFFF;
+      color: var(--purple);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-cancel:hover {
+      background: var(--purple);
+      color: #FFFFFF;
+      border-color: var(--purple);
+    }
+
+    /* Estado vacío */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* ================= PANEL DERECHO: RESUMEN + CALENDARIO ================= */
+    .summary-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      text-align: center;
+      padding: 18px 0;
+      margin: 16px 0 18px;
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .stat-box:first-child {
+      border-right: 1px solid var(--border-soft);
+    }
+
+    .stat-number {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* Calendario */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .cal-month {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .cal-nav {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--text-dark);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+
+    .cal-nav:hover {
+      background: var(--purple-light);
+      color: var(--purple);
+    }
+
+    .cal-weekdays, .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .cal-weekdays span {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding-bottom: 6px;
+    }
+
+    .cal-day {
+      height: 34px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .cal-day.has-appt {
+      background: var(--purple-light);
+      color: var(--purple);
+      font-weight: 700;
+    }
+
+    .cal-day.selected {
+      background: var(--purple);
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 4px 10px rgba(97, 38, 158, 0.3);
+    }
+
+    .cal-day.empty {
+      cursor: default;
+    }
+
+    /* ================= MODAL CANCELAR ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 26, 30, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      max-width: 390px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .btn-solid-purple {
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: var(--purple);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .btn-soft {
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    /* Responsive */
+    @media (max-width: 1120px) {
+      .main-container {
+        grid-template-columns: 1fr;
+      }
+      .appointment-card {
+        grid-template-columns: 90px 1fr 1fr;
+      }
+      .barber-col {
+        border-left: none;
+        padding-left: 0;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        display: none;
+      }
+      .hero-bg-img {
+        width: 100%;
+        opacity: 0.28;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .appointment-card {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .cut-thumb {
+        width: 100%;
+        height: 150px;
+      }
+      .appt-details {
+        border-left: none;
+        padding-left: 0;
+      }
+      .btn-cancel {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER EXACTO ================= -->
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <div class="brand-logo-wrap">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1C1A1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2a4 4 0 0 0-4 4v3a4 4 0 0 0 8 0V6a4 4 0 0 0-4-4z"></path>
+          <path d="M8 10v2c0 3 2 6 4 6s4-3 4-6v-2"></path>
+          <path d="M9.5 14.5c1 .8 4 .8 5 0"></path>
+        </svg>
+        <div class="brand-scissors-badge">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="6" r="3"></circle>
+            <circle cx="6" cy="18" r="3"></circle>
+            <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+            <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+          </svg>
+        </div>
+      </div>
+
+      <div class="brand-divider"></div>
+
+      <div class="brand-text">
+        <h2>BARBERÍA</h2>
+        <span>- ESTILO Y ACTITUD -</span>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li>
+        <a href="index.html" class="active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"></path>
+          </svg>
+          Inicio
+        </a>
+      </li>
+      <li>
+        <a href="index.html#servicios">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="6" r="3"></circle>
+            <circle cx="6" cy="18" r="3"></circle>
+            <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+            <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+          </svg>
+          Servicios
+        </a>
+      </li>
+      <li>
+        <a href="index.html#nosotros">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          Quiénes Somos
+        </a>
+      </li>
+      <li>
+        <a href="index.html#resenas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          Reseñas
+        </a>
+      </li>
+      <li>
+        <a href="index.html#contacto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          Contacto
+        </a>
+      </li>
+    </ul>
+
+    <a href="login.html" class="btn-login">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+        <polyline points="10 17 15 12 10 7"></polyline>
+        <line x1="15" y1="12" x2="3" y2="12"></line>
+      </svg>
+      Iniciar Sesión
+    </a>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero-banner">
+    <div class="hero-bg-img"></div>
+    <div class="hero-content">
+      <div class="accent-line"></div>
+      <h1>Mis <span>Citas</span></h1>
+      <p>Aquí puedes ver y gestionar tus citas agendadas.</p>
+    </div>
+  </section>
+
+  <!-- ================= CONTENIDO PRINCIPAL ================= -->
+  <main class="main-container">
+    <!-- TARJETA IZQUIERDA: LISTA DE CITAS -->
+    <section class="panel-card">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <div class="icon-badge">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </div>
+          <div>
+            <h2>Tus Próximas Citas</h2>
+            <p>Gestiona tus reservas de manera fácil y rápida.</p>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <button class="filter-btn active" onclick="setFilter('todas', this)">Todas</button>
+          <button class="filter-btn" onclick="setFilter('proximas', this)">Próximas</button>
+          <button class="filter-btn" onclick="setFilter('pasadas', this)">Pasadas</button>
+        </div>
+      </div>
+
+      <div class="appointments-list" id="appointmentsList"></div>
+    </section>
+
+    <!-- TARJETA DERECHA: RESUMEN + CALENDARIO -->
+    <aside class="panel-card">
+      <div class="panel-title-group">
+        <div class="icon-badge" style="width:42px;height:42px;border-radius:12px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+        </div>
+        <div>
+          <h2 style="font-size:1.08rem;">Resumen de Citas</h2>
+        </div>
+      </div>
+
+      <div class="summary-stats">
+        <div class="stat-box">
+          <div class="stat-number" id="totalCount">3</div>
+          <div class="stat-label">Total de Citas</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number" id="upcomingCount">1</div>
+          <div class="stat-label">Próximas</div>
+        </div>
+      </div>
+
+      <div class="cal-header">
+        <button class="cal-nav" onclick="changeMonth(-1)" aria-label="Mes anterior">‹</button>
+        <div class="cal-month" id="calMonthLabel">Diciembre 2026</div>
+        <button class="cal-nav" onclick="changeMonth(1)" aria-label="Mes siguiente">›</button>
+      </div>
+
+      <div class="cal-weekdays">
+        <span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span>
+      </div>
+      <div class="cal-days" id="calDaysGrid"></div>
+    </aside>
+  </main>
+
+  <!-- MODAL DE CONFIRMACIÓN PARA CANCELAR -->
+  <div class="modal-backdrop" id="cancelModal" onclick="if(event.target===this) closeCancelModal()">
+    <div class="modal-box">
+      <h3 style="margin-bottom:8px;">¿Cancelar esta cita?</h3>
+      <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.5;">
+        Si cancelas, el horario quedará libre para otro cliente.
+      </p>
+      <div class="modal-actions">
+        <button class="btn-soft" onclick="closeCancelModal()">Volver</button>
+        <button class="btn-solid-purple" onclick="confirmCancel()">Sí, cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Datos de ejemplo (luego los reemplazas por tu fetch() a la base de datos)
+    let citas = [
+      {
+        id: 1,
+        fechaTexto: 'Sábado, 14 de Diciembre de 2026',
+        dia: 14,
+        mes: 11,
+        anio: 2026,
+        hora: '10:00 AM',
+        servicio: 'Corte Clásico',
+        barbero: 'Juan Pérez',
+        estado: 'Confirmada',
+        tipo: 'proximas',
+        fotoCorte: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=300&q=80',
+        fotoBarbero: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80'
+      },
+      {
+        id: 2,
+        fechaTexto: 'Lunes, 16 de Diciembre de 2026',
+        dia: 16,
+        mes: 11,
+        anio: 2026,
+        hora: '03:30 PM',
+        servicio: 'Degradado',
+        barbero: 'Diego Ramírez',
+        estado: 'Pendiente',
+        tipo: 'proximas',
+        fotoCorte: 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=300&q=80',
+        fotoBarbero: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80'
+      },
+      {
+        id: 3,
+        fechaTexto: 'Miércoles, 18 de Diciembre de 2026',
+        dia: 18,
+        mes: 11,
+        anio: 2026,
+        hora: '05:00 PM',
+        servicio: 'Barba Premium',
+        barbero: 'Carlos Gómez',
+        estado: 'Reprogramada',
+        tipo: 'pasadas',
+        fotoCorte: 'https://images.unsplash.com/photo-1621607512214-68297480165e?auto=format&fit=crop&w=300&q=80',
+        fotoBarbero: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=150&q=80'
+      }
+    ];
+
+    let currentFilter = 'todas';
+    let citaIdToCancel = null;
+    let currentYear = 2026;
+    let currentMonth = 11; // Diciembre
+    let selectedDay = 14;
+
+    const monthNames = [
+      'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+      'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+    ];
+
+    function renderAppointments() {
+      const container = document.getElementById('appointmentsList');
+      const filtered = citas.filter(c => {
+        if (currentFilter === 'todas') return true;
+        return c.tipo === currentFilter;
+      });
+
+      document.getElementById('totalCount').textContent = citas.length;
+      document.getElementById('upcomingCount').textContent = citas.filter(c => c.estado === 'Confirmada').length;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">No tienes citas en esta categoría.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(c => {
+        const badgeClass =
+          c.estado === 'Confirmada' ? 'status-confirmada' :
+          c.estado === 'Pendiente' ? 'status-pendiente' : 'status-reprogramada';
+
+        return `
+          <article class="appointment-card">
+            <img src="${c.fotoCorte}" alt="${c.servicio}" class="cut-thumb" />
+
+            <div class="appt-details">
+              <div class="detail-row strong">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                  <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                ${c.fechaTexto}
+              </div>
+              <div class="detail-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                ${c.hora}
+              </div>
+              <div class="detail-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                  <circle cx="6" cy="6" r="3"></circle>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+                </svg>
+                ${c.servicio}
+              </div>
+            </div>
+
+            <div class="barber-col">
+              <img src="${c.fotoBarbero}" alt="${c.barbero}" class="barber-avatar" />
+              <div>
+                <small>Barbero</small>
+                <strong>${c.barbero}</strong>
+              </div>
+            </div>
+
+            <div>
+              <span class="status-badge ${badgeClass}">
+                <span class="status-dot"></span>
+                ${c.estado}
+              </span>
+            </div>
+
+            <div>
+              <button class="btn-cancel" onclick="askCancel(${c.id})">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                  <path d="M10 11v6"></path>
+                  <path d="M14 11v6"></path>
+                </svg>
+                Cancelar
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderAppointments();
+    }
+
+    function askCancel(id) {
+      citaIdToCancel = id;
+      document.getElementById('cancelModal').classList.add('open');
+    }
+
+    function closeCancelModal() {
+      citaIdToCancel = null;
+      document.getElementById('cancelModal').classList.remove('open');
+    }
+
+    function confirmCancel() {
+      if (citaIdToCancel !== null) {
+        citas = citas.filter(c => c.id !== citaIdToCancel);
+        renderAppointments();
+        renderCalendar();
+      }
+      closeCancelModal();
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById('calDaysGrid');
+      document.getElementById('calMonthLabel').textContent = `${monthNames[currentMonth]} ${currentYear}`;
+      grid.innerHTML = '';
+
+      const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+      const offset = firstDay === 0 ? 6 : firstDay - 1;
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+      const bookedDays = citas
+        .filter(c => c.mes === currentMonth && c.anio === currentYear)
+        .map(c => c.dia);
+
+      for (let i = 0; i < offset; i++) {
+        const empty = document.createElement('button');
+        empty.className = 'cal-day empty';
+        empty.disabled = true;
+        grid.appendChild(empty);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const btn = document.createElement('button');
+        let classes = 'cal-day';
+        if (bookedDays.includes(d)) classes += ' has-appt';
+        if (d === selectedDay) classes += ' selected';
+        btn.className = classes;
+        btn.textContent = d;
+        btn.onclick = () => {
+          selectedDay = d;
+          renderCalendar();
+        };
+        grid.appendChild(btn);
+      }
+    }
+
+    function changeMonth(delta) {
+      currentMonth += delta;
+      if (currentMonth < 0) {
+        currentMonth = 11;
+        currentYear--;
+      } else if (currentMonth > 11) {
+        currentMonth = 0;
+        currentYear++;
+      }
+      selectedDay = 1;
+      renderCalendar();
+    }
+
+    renderAppointments();
+    renderCalendar();
+  </script>
+</body>
+</html>

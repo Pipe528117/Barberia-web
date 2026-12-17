@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barbershop — Panel del Barbero</title>
+  <link rel="icon" type="image/png" href="/assets/img/barbero.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #09080D;
+      --bg-sidebar: rgba(18, 16, 26, 0.9);
+      --bg-card: rgba(24, 21, 34, 0.68);
+      --bg-card-solid: #171422;
+      --bg-subtle: rgba(255, 255, 255, 0.06);
+      --purple: #7C3AED;
+      --purple-glow: #9333EA;
+      --purple-hover: #6D28D9;
+      --purple-light: rgba(124, 58, 237, 0.18);
+      --purple-border: rgba(139, 92, 246, 0.35);
+      --sand: #BFA890;
+      --sand-bg: rgba(191, 168, 144, 0.16);
+      --text-dark: #F5F3F7;
+      --text-muted: #9E98AA;
+      --border-soft: rgba(255, 255, 255, 0.075);
+      --green: #4ADE80;
+      --green-bg: rgba(74, 222, 128, 0.14);
+      --amber: #FBBF24;
+      --amber-bg: rgba(251, 191, 36, 0.15);
+      --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.32);
+      --shadow-md: 0 18px 42px rgba(0, 0, 0, 0.5);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fondo negro oscuro difuminado SIN foto (idéntico al Admin) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(124, 58, 237, 0.24) 0%, rgba(124, 58, 237, 0) 48%),
+        radial-gradient(circle at 14% 78%, rgba(97, 38, 158, 0.20) 0%, rgba(97, 38, 158, 0) 50%),
+        radial-gradient(circle at 55% 45%, rgba(191, 168, 144, 0.06) 0%, rgba(13, 12, 19, 0) 55%),
+        linear-gradient(145deg, #09080D 0%, #110F18 50%, #0A090F 100%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* ================= PANTALLA DE BIENVENIDA ================= */
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(124, 58, 237, 0.28) 0%, rgba(9, 8, 13, 0.98) 65%),
+        #09080D;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    .welcome-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .welcome-box {
+      text-align: center;
+      max-width: 440px;
+      animation: welcomePop 0.6s ease;
+    }
+
+    @keyframes welcomePop {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .welcome-icon {
+      width: 140px;
+      height: auto;
+      margin: 0 auto 20px;
+      display: grid;
+      place-items: center;
+    }
+
+    .welcome-icon img {
+      width: 100%;
+      height: auto;
+      max-height: 80px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 20px rgba(124, 58, 237, 0.45));
+    }
+
+    .welcome-box h2 {
+      font-size: 1.95rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .welcome-box h2 span {
+      color: #C4B5FD;
+    }
+
+    .welcome-box p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 24px;
+    }
+
+    .welcome-progress-track {
+      width: 240px;
+      height: 5px;
+      margin: 0 auto;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .welcome-progress-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, #7C3AED, #C4B5FD);
+      animation: fillBar 2s ease forwards;
+    }
+
+    @keyframes fillBar {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    /* ================= LAYOUT ================= */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      position: relative;
+      z-index: 1;
+    }
+
+    .sidebar {
+      width: 268px;
+      background: var(--bg-sidebar);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-right: 1px solid var(--border-soft);
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 30;
+      transition: transform 0.3s ease;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 8px 24px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-text h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #A78BFA;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .nav-menu {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .nav-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      padding: 0 14px 6px;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid transparent;
+      border-radius: 15px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+
+    .nav-btn svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-dark);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(90deg, rgba(124, 58, 237, 0.92), rgba(109, 40, 217, 0.72));
+      color: #FFFFFF;
+      border-color: rgba(167, 139, 250, 0.35);
+      box-shadow: 0 8px 22px rgba(124, 58, 237, 0.35);
+    }
+
+    .sidebar-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .sidebar-card h4 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      padding-left: 8px;
+      border-left: 3px solid var(--purple);
+    }
+
+    .goal-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .goal-track {
+      height: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .goal-fill {
+      height: 100%;
+      width: 80%;
+      background: linear-gradient(90deg, #7C3AED, #C4B5FD);
+      border-radius: var(--radius-pill);
+    }
+
+    .btn-link-client {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--purple);
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-link-client:hover {
+      background: var(--purple-hover);
+    }
+
+    /* ================= MAIN ================= */
+    .main-area {
+      flex: 1;
+      margin-left: 268px;
+      padding: 24px 32px 48px;
+      max-width: 1480px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-dark);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-pill);
+      padding: 10px 18px;
+      width: 100%;
+      max-width: 390px;
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      color: var(--text-dark);
+      width: 100%;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green-bg);
+      border: 1px solid rgba(74, 222, 128, 0.28);
+      color: var(--green);
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .barber-profile-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      padding: 5px 14px 5px 6px;
+      border-radius: var(--radius-pill);
+    }
+
+    .barber-profile-pill img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--purple-border);
+    }
+
+    .barber-profile-meta strong {
+      display: block;
+      font-size: 0.83rem;
+      line-height: 1.1;
+    }
+
+    .barber-profile-meta span {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .rating-chip {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #FBBF24;
+      margin-left: 4px;
+    }
+
+    .section-header {
+      margin-bottom: 22px;
+    }
+
+    .section-header h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-header h1 span {
+      color: #C4B5FD;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    /* Vistas */
+    .view-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* KPIs */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .kpi-trend {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .kpi-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .kpi-tag {
+      display: inline-block;
+      background: var(--purple-light);
+      color: #C4B5FD;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    /* Grid Principal del Dashboard del Barbero */
+    .work-grid {
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Tabs de la Agenda */
+    .agenda-tabs {
+      display: flex;
+      gap: 18px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+
+    .agenda-tab {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0 2px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .agenda-tab.active {
+      color: #C4B5FD;
+      border-bottom-color: var(--purple);
+    }
+
+    /* Tabla Agenda */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    td {
+      padding: 12px 8px;
+      font-size: 0.85rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .client-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .client-cell img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--purple-border);
+    }
+
+    .client-cell strong {
+      display: block;
+      font-size: 0.86rem;
+    }
+
+    .client-cell span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .status-done { background: var(--green-bg); color: var(--green); }
+    .status-chair { background: var(--purple-light); color: #C4B5FD; border: 1px solid var(--purple-border); }
+    .status-pending { background: var(--sand-bg); color: var(--sand); }
+
+    .action-btn {
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-dark);
+      transition: all 0.2s;
+    }
+
+    .action-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .action-btn.primary {
+      background: linear-gradient(135deg, #7C3AED, #9333EA);
+      border-color: transparent;
+      color: #FFFFFF;
+    }
+
+    .action-btn.done {
+      color: var(--text-muted);
+      cursor: default;
+    }
+
+    /* Columna Derecha */
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .mini-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .next-item {
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.8rem;
+    }
+
+    .next-item:last-child { border-bottom: none; }
+    .next-item strong { display: block; color: var(--text-dark); }
+    .next-item span { color: var(--text-muted); font-size: 0.74rem; }
+
+    /* Dona CSS */
+    .donut-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .donut {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: conic-gradient(
+        #7C3AED 0% 45%,
+        #A78BFA 45% 75%,
+        #BFA890 75% 90%,
+        #4B445A 90% 100%
+      );
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .donut::after {
+      content: "";
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--bg-card-solid);
+    }
+
+    .legend-list {
+      width: 100%;
+      font-size: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .legend-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-muted);
+    }
+
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    /* Ingresos Footer */
+    .income-breakdown {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.76rem;
+    }
+
+    .income-breakdown span { color: var(--text-muted); display: block; }
+    .income-breakdown strong { font-size: 0.86rem; color: var(--text-dark); }
+
+    /* Barra móvil */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(18, 16, 26, 0.95);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border-soft);
+      padding: 8px 10px;
+      z-index: 40;
+      justify-content: space-around;
+    }
+
+    .mobile-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .mobile-nav-item.active {
+      color: #C4B5FD;
+      background: var(--purple-light);
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 25;
+    }
+
+    @media (max-width: 1220px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .work-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-overlay.open { display: block; }
+      .main-area { margin-left: 0; padding: 18px 16px 86px; }
+      .mobile-menu-btn { display: inline-flex; }
+      .mobile-bottom-nav { display: flex; }
+      .date-pill, .status-pill-top { display: none; }
+      .mini-split { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .income-breakdown { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PANTALLA DE BIENVENIDA -->
+  <div class="welcome-overlay" id="welcomeOverlay">
+    <div class="welcome-box">
+      <div class="welcome-icon">
+        <img src="/assets/img/barbero.png" alt="Logo BarberLab" />
+      </div>
+      <h2>¡Bienvenido, <span>Carlos!</span></h2>
+      <p>Preparando tu silla, agenda y cortes de hoy...</p>
+      <div class="welcome-progress-track">
+        <div class="welcome-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+  <div class="app-shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-icon">
+            <img src="/assets/img/barbero.png" alt="Logo BarberLab" />
+          </div>
+          <div class="brand-text">
+            <h2>BARBERSHOP</h2>
+            <span>- BARBERO -</span>
+          </div>
+        </div>
+
+        <nav class="nav-menu">
+          <div class="nav-label">Panel de Trabajo</div>
+
+          <button class="nav-btn active" data-view="dashboard" onclick="switchView('dashboard')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+            Dashboard
+          </button>
+
+          <button class="nav-btn" data-view="agenda" onclick="switchView('agenda')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            Mi Agenda
+          </button>
+
+          <button class="nav-btn" data-view="historial" onclick="switchView('historial')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            Historial de Cortes
+          </button>
+
+          <button class="nav-btn" data-view="ganancias" onclick="switchView('ganancias')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            Mis Ganancias
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-card">
+        <h4>Barbería Estilo y Actitud</h4>
+        <div class="goal-row">
+          <span>Meta del Turno</span>
+          <strong style="color:#C4B5FD;">80%</strong>
+        </div>
+        <div class="goal-track"><div class="goal-fill"></div></div>
+        <a href="index.html" class="btn-link-client">Ir a la Web Cliente →</a>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Menú">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9E98AA" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="searchInput" placeholder="Buscar clientes o cortes agendados..." onkeyup="renderAgenda()" />
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="date-pill">Hoy, 16 Dic 2026</div>
+          <div class="status-pill-top">● En Servicio • Activo • Silla 02</div>
+          <div class="barber-profile-pill">
+            <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=120&q=80" alt="Carlos Mendoza" />
+            <div class="barber-profile-meta">
+              <strong>Carlos Mendoza</strong>
+              <span>Barbero Senior</span>
+            </div>
+            <span class="rating-chip">4.9 ★</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- VISTA 1: DASHBOARD -->
+      <section id="view-dashboard" class="view-section active">
+        <div class="section-header">
+          <h1>¡Bienvenido, <span>Carlos!</span></h1>
+          <p>Aquí tienes tu agenda, cortes agendados y tus ganancias de hoy.</p>
+        </div>
+
+        <!-- 4 KPIs -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Cortes de Hoy</span>
+              <span class="kpi-trend">+12% vs ayer</span>
+            </div>
+            <div class="kpi-value" id="kpiCortes">3 / 6</div>
+            <span class="kpi-tag" id="kpiDetalle">2 pendientes • 1 en silla</span>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Mis Ganancias Hoy</span>
+              <span class="kpi-trend">+18%</span>
+            </div>
+            <div class="kpi-value" style="color:#C4B5FD;">$180.000</div>
+            <div class="kpi-sub">Cortes: $155k • Propinas: $25k</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Mis Ingresos del Mes</span>
+            </div>
+            <div class="kpi-value">$3.240.000</div>
+            <div class="goal-track" style="margin:6px 0;"><div class="goal-fill" style="width:82%;"></div></div>
+            <div class="kpi-sub">Meta: 82% alcanzada • 86 cortes</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Historial de Cortes</span>
+              <span style="color:#FBBF24;font-size:0.95rem;">★</span>
+            </div>
+            <div class="kpi-value">142 Cortes</div>
+            <div class="kpi-sub">Este mes • 4.9 ★ Promedio</div>
+          </div>
+        </div>
+
+        <!-- AGENDA + DERECHA -->
+        <div class="work-grid">
+          <div class="card">
+            <div class="card-title">Mi Agenda del Día (16 Dic 2026)</div>
+
+            <div class="agenda-tabs">
+              <button class="agenda-tab active" onclick="setFilter(this, 'todos')">Todos (<span id="cntTodos">6</span>)</button>
+              <button class="agenda-tab" onclick="setFilter(this, 'pendiente')">Pendientes (<span id="cntPend">2</span>)</button>
+              <button class="agenda-tab" onclick="setFilter(this, 'silla')">En Silla (<span id="cntSilla">1</span>)</button>
+              <button class="agenda-tab" onclick="setFilter(this, 'realizado')">Realizados (<span id="cntReal">3</span>)</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Hora</th>
+                    <th>Cliente</th>
+                    <th>Precio</th>
+                    <th>Estado</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="agendaBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="right-stack">
+            <div class="mini-split">
+              <div class="card" style="padding:16px;">
+                <div class="card-title" style="font-size:0.9rem;margin-bottom:8px;">Próximas Citas</div>
+                <div class="next-item">
+                  <strong>Andrés Felipe Ortiz</strong>
+                  <span>02:00 PM • Mid Fade Texturizado</span>
+                </div>
+                <div class="next-item">
+                  <strong>Diego Marín</strong>
+                  <span>03:30 PM • Corte Tijera + Barba</span>
+                </div>
+                <div class="next-item">
+                  <strong>Camilo Torres</strong>
+                  <span>05:00 PM • Mullet Moderno</span>
+                </div>
+              </div>
+
+              <div class="card" style="padding:16px;">
+                <div class="card-title" style="font-size:0.9rem;margin-bottom:10px;">Más Realizados</div>
+                <div class="donut-wrap">
+                  <div class="donut"></div>
+                  <div class="legend-list">
+                    <div class="legend-row"><span><i class="dot" style="background:#7C3AED;"></i>Fade Degradado</span><strong>45%</strong></div>
+                    <div class="legend-row"><span><i class="dot" style="background:#A78BFA;"></i>Corte + Barba</span><strong>30%</strong></div>
+                    <div class="legend-row"><span><i class="dot" style="background:#BFA890;"></i>Texturizado</span><strong>15%</strong></div>
+                    <div class="legend-row"><span><i class="dot" style="background:#4B445A;"></i>Clásico</span><strong>10%</strong></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Mis Ingresos</div>
+              <div id="incomeChart" style="height:135px;"></div>
+              <div class="income-breakdown">
+                <div><span>Comisiones</span><strong>$2.480.000 (75%)</strong></div>
+                <div><span>Propinas</span><strong style="color:var(--sand);">$420.000 (15%)</strong></div>
+                <div><span>Productos</span><strong>$340.000 (10%)</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 2: MI AGENDA -->
+      <section id="view-agenda" class="view-section">
+        <div class="section-header">
+          <h1>Mi <span>Agenda Completa</span></h1>
+          <p>Gestiona tus turnos activos desde el panel principal.</p>
+        </div>
+        <div class="card">
+          <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:14px;">Aquí puedes ver todos los turnos asignados a tu silla <strong>#02</strong>. Vuelve al Dashboard para marcar cortes en silla o completados.</p>
+          <button class="action-btn primary" onclick="switchView('dashboard')">Ir a la Agenda Interactiva →</button>
+        </div>
+      </section>
+
+      <!-- VISTA 3: HISTORIAL -->
+      <section id="view-historial" class="view-section">
+        <div class="section-header">
+          <h1>Historial de <span>Cortes</span></h1>
+          <p>Últimos servicios completados este mes.</p>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Fecha</th><th>Cliente</th><th>Servicio</th><th>Valor</th><th>Calificación</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>16 Dic 2026</td><td><strong>Mateo Restrepo</strong></td><td>Fade Degradado + Barba</td><td style="color:#C4B5FD;"><strong>$45.000</strong></td><td style="color:#FBBF24;">5.0 ★</td></tr>
+                <tr><td>16 Dic 2026</td><td><strong>Santiago Gómez</strong></td><td>Corte Clásico + Perfilado</td><td style="color:#C4B5FD;"><strong>$35.000</strong></td><td style="color:#FBBF24;">4.9 ★</td></tr>
+                <tr><td>16 Dic 2026</td><td><strong>Juan Pablo Díaz</strong></td><td>Buzz Cut + Cejas</td><td style="color:#C4B5FD;"><strong>$30.000</strong></td><td style="color:#FBBF24;">5.0 ★</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 4: MIS GANANCIAS -->
+      <section id="view-ganancias" class="view-section">
+        <div class="section-header">
+          <h1>Mis <span>Ganancias</span></h1>
+          <p>Resumen de tus comisiones, propinas y venta de productos.</p>
+        </div>
+        <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);">
+          <div class="kpi-card"><div class="kpi-label">Comisiones (75%)</div><div class="kpi-value" style="color:#C4B5FD;">$2.480.000</div></div>
+          <div class="kpi-card"><div class="kpi-label">Propinas (15%)</div><div class="kpi-value" style="color:var(--sand);">$420.000</div></div>
+          <div class="kpi-card"><div class="kpi-label">Venta Productos (10%)</div><div class="kpi-value">$340.000</div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- BARRA MÓVIL -->
+  <nav class="mobile-bottom-nav">
+    <button class="mobile-nav-item active" data-view="dashboard" onclick="switchView('dashboard')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+      Panel
+    </button>
+    <button class="mobile-nav-item" data-view="agenda" onclick="switchView('agenda')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+      Agenda
+    </button>
+    <button class="mobile-nav-item" data-view="historial" onclick="switchView('historial')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+      Historial
+    </button>
+    <button class="mobile-nav-item" data-view="ganancias" onclick="switchView('ganancias')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+      Ganancias
+    </button>
+  </nav>
+
+  <script>
+    // Ocultar bienvenida suavemente
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const el = document.getElementById('welcomeOverlay');
+        if (el) el.classList.add('hidden');
+      }, 2100);
+    });
+
+    function switchView(viewName) {
+      document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+      document.getElementById('view-' + viewName).classList.add('active');
+      document.querySelectorAll('.nav-btn, .mobile-nav-item').forEach(b => {
+        b.classList.toggle('active', b.dataset.view === viewName);
+      });
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('sidebarOverlay').classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('sidebarOverlay').classList.toggle('open');
+    }
+
+    // Datos interactivos de la Agenda
+    let currentFilter = 'todos';
+    const citas = [
+      { id: 1, hora: '09:00 AM', nombre: 'Mateo Restrepo', corte: 'Fade Degradado + Barba', precio: '$45.000', estado: 'realizado', img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80' },
+      { id: 2, hora: '10:30 AM', nombre: 'Santiago Gómez', corte: 'Corte Clásico + Perfilado', precio: '$35.000', estado: 'realizado', img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80' },
+      { id: 3, hora: '12:00 PM', nombre: 'Juan Pablo Díaz', corte: 'Buzz Cut + Cejas', precio: '$30.000', estado: 'realizado', img: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=100&q=80' },
+      { id: 4, hora: '02:00 PM', nombre: 'Andrés Felipe Ortiz', corte: 'Mid Fade Texturizado', precio: '$40.000', estado: 'silla', img: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&q=80' },
+      { id: 5, hora: '03:30 PM', nombre: 'Diego Marín', corte: 'Corte Tijera + Barba', precio: '$50.000', estado: 'pendiente', img: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=100&q=80' },
+      { id: 6, hora: '05:00 PM', nombre: 'Camilo Torres', corte: 'Mullet Moderno + Diseño', precio: '$45.000', estado: 'pendiente', img: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=100&q=80' }
+    ];
+
+    function setFilter(btn, filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.agenda-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      renderAgenda();
+    }
+
+    function cambiarEstado(id, nuevoEstado) {
+      const cita = citas.find(c => c.id === id);
+      if (cita) {
+        cita.estado = nuevoEstado;
+        renderAgenda();
+      }
+    }
+
+    function renderAgenda() {
+      const q = (document.getElementById('searchInput')?.value || '').toLowerCase();
+      const body = document.getElementById('agendaBody');
+
+      const real = citas.filter(c => c.estado === 'realizado').length;
+      const silla = citas.filter(c => c.estado === 'silla').length;
+      const pend = citas.filter(c => c.estado === 'pendiente').length;
+
+      document.getElementById('cntTodos').textContent = citas.length;
+      document.getElementById('cntPend').textContent = pend;
+      document.getElementById('cntSilla').textContent = silla;
+      document.getElementById('cntReal').textContent = real;
+      document.getElementById('kpiCortes').textContent = `${real} / ${citas.length}`;
+      document.getElementById('kpiDetalle').textContent = `${pend} pendientes • ${silla} en silla`;
+
+      const filtradas = citas.filter(c => {
+        const matchTab = currentFilter === 'todos' || c.estado === currentFilter;
+        const matchText = (c.nombre + ' ' + c.corte).toLowerCase().includes(q);
+        return matchTab && matchText;
+      });
+
+      body.innerHTML = filtradas.map(c => {
+        let badge = '';
+        let action = '';
+        if (c.estado === 'realizado') {
+          badge = `<span class="status-pill status-done">✓ Realizado</span>`;
+          action = `<button class="action-btn done" disabled>✓ Completado</button>`;
+        } else if (c.estado === 'silla') {
+          badge = `<span class="status-pill status-chair">● En Silla</span>`;
+          action = `<button class="action-btn primary" onclick="cambiarEstado(${c.id}, 'realizado')">Finalizar Corte</button>`;
+        } else {
+          badge = `<span class="status-pill status-pending">Agendado</span>`;
+          action = `<button class="action-btn" onclick="cambiarEstado(${c.id}, 'silla')">Iniciar Corte</button>`;
+        }
+
+        return `
+          <tr>
+            <td style="font-weight:700;white-space:nowrap;">${c.hora}</td>
+            <td>
+              <div class="client-cell">
+                <img src="${c.img}" alt="${c.nombre}" />
+                <div><strong>${c.nombre}</strong><span>${c.corte}</span></div>
+              </div>
+            </td>
+            <td style="font-weight:700;color:#C4B5FD;">${c.precio}</td>
+            <td>${badge}</td>
+            <td>${action}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderIncomeChart() {
+      const el = document.getElementById('incomeChart');
+      const labels = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+      const vals = [120, 210, 175, 290, 240, 380, 420];
+      const max = 460, w = 420, h = 110, padX = 20, padY = 12;
+      const step = (w - padX * 2) / (vals.length - 1);
+      const pts = vals.map((v, i) => ({
+        x: padX + i * step,
+        y: h - padY - (v / max) * (h - padY * 2),
+        label: labels[i]
+      }));
+      const line = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
+      const area = `${line} L ${pts[pts.length - 1].x} ${h - padY} L ${pts[0].x} ${h - padY} Z`;
+
+      el.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h + 18}" style="width:100%;height:100%;">
+          <defs>
+            <linearGradient id="bGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#9333EA" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <path d="${area}" fill="url(#bGrad)" />
+          <path d="${line}" fill="none" stroke="#A78BFA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          ${pts.map(p => `
+            <circle cx="${p.x}" cy="${p.y}" r="4" fill="#171422" stroke="#C4B5FD" stroke-width="2.5" />
+            <text x="${p.x}" y="${h + 10}" text-anchor="middle" font-size="10" fill="#9E98AA">${p.label}</text>
+          `).join('')}
+        </svg>
+      `;
+    }
+
+    renderAgenda();
+    renderIncomeChart();
+  </script>
+</body>
+</html>
