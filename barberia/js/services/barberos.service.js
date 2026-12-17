@@ -1,7 +1,7 @@
 import { sb, ok } from '../config/supabase.js';
 
 export const listarActivos = async () =>
-  ok(await sb.from('barberos').select('id,nombre').eq('activo', true).order('nombre'));
+  ok(await sb.from('barberos').select('id,nombre,foto').eq('activo', true).order('nombre'));
 
 export const listarTodos = async () => // solo admin
   ok(await sb.from('barberos').select('id,nombre,rol,activo,telegram_chat_id').order('nombre'));

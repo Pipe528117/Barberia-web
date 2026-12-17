@@ -515,6 +515,13 @@ body {
     cursor: not-allowed;
 }
 
+.login-logo {
+    width: 170px;
+    height: auto;
+    margin-bottom: 10px;
+    mix-blend-mode: lighten; /* el negro del logo se funde con el fondo oscuro de la tarjeta */
+}
+
 /* =========================================================
    ADAPTACIÓN RESPONSIVA COMPACTA PARA CELULARES
    ========================================================= */

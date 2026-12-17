@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Agenda tu cita | BarberLab</title>
+  <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/pages/cliente.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <a class="logo-enlace" href="/pages/cliente/agendar.html" aria-label="BarberLab, inicio">
+      <img src="/assets/img/logo.png" alt="BarberLab Barbería" width="160" height="96">
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#agendar" class="activo"><i class='bx bx-calendar'></i> Agendar cita</a>
+      <a href="#mis-citas"><i class='bx bx-calendar-check'></i> Mis citas</a>
+    </nav>
+    <div class="cuenta">
+      <span class="saludo">Hola, <strong id="nombre-cliente"></strong></span>
+      <button type="button" id="btn-salir" class="btn sec claro chico"><i class='bx bx-log-out'></i> Salir</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Agenda tu <span>Cita</span></h1>
+      <p>Reserva fácilmente tu cita y luce increíble.</p>
+      <ul class="chips">
+        <li><i class='bx bx-time-five'></i> Rápido</li>
+        <li><i class='bx bx-shield-alt-2'></i> Seguro</li>
+        <li><i class='bx bx-star'></i> Profesional</li>
+      </ul>
+    </section>
+
+    <p id="aviso" class="aviso oculto" role="status"></p>
+    <p id="cargando" class="ayuda centro">Cargando…</p>
+
+    <!-- Primera vez: pedir nombre y celular -->
+    <section id="vista-perfil" class="tarjeta oculto" aria-labelledby="t-perfil">
+      <h2 id="t-perfil">Un último dato</h2>
+      <p class="ayuda">Tu barbero lo usa para contactarte si hay algún cambio.</p>
+      <form id="form-perfil" class="formulario">
+        <label for="nombre">Nombre completo</label>
+        <input id="nombre" type="text" autocomplete="name" maxlength="80" required>
+        <label for="telefono">Celular</label>
+        <input id="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="3001234567" required>
+        <p id="perfil-error" class="error" role="alert"></p>
+        <button type="submit" class="btn">Guardar y continuar</button>
+      </form>
+    </section>
+
+    <!-- Reserva en 4 pasos -->
+    <section id="agendar" class="tarjeta oculto" aria-label="Reservar cita">
+      <ol class="pasos" id="pasos">
+        <li data-paso="1"><span class="num">1</span><span class="txt">Corte</span></li>
+        <li data-paso="2"><span class="num">2</span><span class="txt">Barbero</span></li>
+        <li data-paso="3"><span class="num">3</span><span class="txt">Fecha y hora</span></li>
+        <li data-paso="4"><span class="num">4</span><span class="txt">Confirmar</span></li>
+      </ol>
+
+      <p id="nota-limite" class="aviso err oculto">Ya tienes 2 citas activas. Cancela una para poder agendar otra.</p>
+
+      <div class="paso" data-paso="1">
+        <h2><i class='bx bx-cut'></i> Elige tu corte</h2>
+        <div id="lista-servicios" class="rejilla-servicios"></div>
+      </div>
+
+      <div class="paso oculto" data-paso="2">
+        <h2><i class='bx bx-user'></i> Elige tu barbero</h2>
+        <div id="lista-barberos" class="rejilla-barberos"></div>
+      </div>
+
+      <div class="paso oculto" data-paso="3">
+        <div class="fecha-hora">
+          <div>
+            <h2><i class='bx bx-calendar'></i> Selecciona una fecha</h2>
+            <div id="calendario"></div>
+          </div>
+          <div>
+            <h2><i class='bx bx-time-five'></i> Selecciona una hora</h2>
+            <div id="lista-horas" class="rejilla-horas"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="paso oculto" data-paso="4">
+        <h2><i class='bx bx-check-circle'></i> Confirma tu cita</h2>
+        <div id="resumen-final"></div>
+      </div>
+
+      <div class="barra-accion">
+        <div class="barra-texto">
+          <i class='bx bx-calendar-check'></i>
+          <div><small>Resumen de tu cita</small><strong id="resumen-texto"></strong></div>
+        </div>
+        <div class="barra-botones">
+          <button type="button" id="btn-atras" class="btn sec oculto">Atrás</button>
+          <button type="button" id="btn-siguiente" class="btn" disabled>Continuar</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="mis-citas" class="tarjeta oculto" aria-labelledby="t-citas">
+      <h2 id="t-citas"><i class='bx bx-calendar-check'></i> Mis citas</h2>
+      <ul id="lista-citas" class="lista-citas"></ul>
+    </section>
+  </main>
+
+  <nav class="menu-movil" aria-label="Navegación móvil">
+    <a href="#agendar"><i class='bx bx-calendar'></i><span>Agendar</span></a>
+    <a href="#mis-citas"><i class='bx bx-calendar-check'></i><span>Mis citas</span></a>
+    <button type="button" id="btn-salir-movil"><i class='bx bx-log-out'></i><span>Salir</span></button>
+  </nav>
+
+  <script type="module" src="/js/pages/cliente-agendar.js"></script>
+</body>
+</html>
